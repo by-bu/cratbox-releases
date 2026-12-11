@@ -3,7 +3,7 @@
   "tool": "client",
   "title": "CLI Client",
   "description": "Interactive command-line client for managing projects, tunnels, and deployments from your terminal.",
-  "binary_name": "cratbox-client",
+  "binary_name": "cratbox",
   "source_repository": "by-bu/cratbox",
   "latest": "0.1.0",
   "versions": [
