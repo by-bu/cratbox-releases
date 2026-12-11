@@ -2,15 +2,15 @@
   "schema": 1,
   "tools": [
     {
-      "name": "client",
-      "title": "CLI Client",
-      "binary_name": "cratbox",
+      "name": "agent",
+      "title": "Dev Agent",
+      "binary_name": "cratbox-agent",
       "latest": "0.1.0",
       "versions": [
         "0.1.0"
       ],
-      "manifest": "/cli/client/manifest.json",
-      "page": "/cli/client/"
+      "manifest": "/cli/agent/manifest.json",
+      "page": "/cli/agent/"
     },
     {
       "name": "server",
@@ -24,15 +24,15 @@
       "page": "/cli/server/"
     },
     {
-      "name": "agent",
-      "title": "Dev Agent",
-      "binary_name": "cratbox-agent",
+      "name": "client",
+      "title": "CLI Client",
+      "binary_name": "cratbox",
       "latest": "0.1.0",
       "versions": [
         "0.1.0"
       ],
-      "manifest": "/cli/agent/manifest.json",
-      "page": "/cli/agent/"
+      "manifest": "/cli/client/manifest.json",
+      "page": "/cli/client/"
     }
   ]
 }
