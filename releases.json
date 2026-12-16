@@ -2,22 +2,12 @@
   "schema": 1,
   "tools": [
     {
-      "name": "agent",
-      "title": "Dev Agent",
-      "binary_name": "cratbox-agent",
-      "latest": "0.1.0",
-      "versions": [
-        "0.1.0"
-      ],
-      "manifest": "/cli/agent/manifest.json",
-      "page": "/cli/agent/"
-    },
-    {
       "name": "server",
       "title": "Deploy Server",
       "binary_name": "cratbox-deploy",
-      "latest": "0.2.0",
+      "latest": "0.2.8",
       "versions": [
+        "0.2.8",
         "0.2.0"
       ],
       "manifest": "/cli/server/manifest.json",
@@ -33,6 +23,17 @@
       ],
       "manifest": "/cli/client/manifest.json",
       "page": "/cli/client/"
+    },
+    {
+      "name": "agent",
+      "title": "Dev Agent",
+      "binary_name": "cratbox-agent",
+      "latest": "0.1.0",
+      "versions": [
+        "0.1.0"
+      ],
+      "manifest": "/cli/agent/manifest.json",
+      "page": "/cli/agent/"
     }
   ]
 }

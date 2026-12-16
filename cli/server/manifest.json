@@ -5,8 +5,37 @@
   "description": "Production-grade deployment agent for your VPS. Manages containers, rollbacks, and zero-downtime deploys.",
   "binary_name": "cratbox-deploy",
   "source_repository": "by-bu/cratbox",
-  "latest": "0.2.0",
+  "latest": "0.2.8",
   "versions": [
+    {
+      "version": "0.2.8",
+      "tag": "server-v0.2.8",
+      "prerelease": false,
+      "released_at": "2026-12-16T11:07:25Z",
+      "commit": "78f0b634661671816ad31d62177b4d2aa3bd3e35",
+      "source": "branch",
+      "files": [
+        {
+          "name": "cratbox-deploy-0.2.8-linux-x86_64",
+          "os": "linux",
+          "arch": "x86_64",
+          "target": "x86_64-unknown-linux-musl",
+          "url": "/cli/server/0.2.8/cratbox-deploy-0.2.8-linux-x86_64",
+          "size": 4719960,
+          "sha256": "7d139e707deba98d93b6b1e35997d3e91da89290441be65834910ca320e7f8a8"
+        },
+        {
+          "name": "cratbox-deploy-0.2.8-linux-aarch64",
+          "os": "linux",
+          "arch": "aarch64",
+          "target": "aarch64-unknown-linux-musl",
+          "url": "/cli/server/0.2.8/cratbox-deploy-0.2.8-linux-aarch64",
+          "size": 3937192,
+          "sha256": "54bf2db8f67aa9d832c3915ca47a4a0b7ff12894fefe7e322271da2c8ddc4762"
+        }
+      ],
+      "notes": "### Added\n- Secrets on the host: the compose `.env`, generated compose/stack/Kubernetes manifests and Terraform `main.tf` are written owner-only (0600) from the moment they exist (temporary file + rename; on remote executors the content travels in the process environment, not the command line). The host's deployment log file and its folder are owner-only too.\n- Builds: Dockerfile `--build-arg NAME` and Nixpacks `--env NAME` take their values from the build's environment instead of the command line, and every env value is offered as a BuildKit secret (`RUN --mount=type=secret,id=NAME`; only when buildx is present), which unlike `ARG` stays out of the image and its history.\n- Everything a deployment sends to the platform (log lines, steps, error details and the final error) masks env values and build args that look secret (secret-like names, URLs with passwords, long generated values); plain settings such as `production` or `3000` stay readable.\n- Deploy configurations by reference: with capability `deploy_config_ref`, the platform sends `DeployRequest.config_ref` instead of the manifest and env values, and the agent fetches them over its own stream (`ResolveSecretRequest`, purpose `deploy_config`) before accepting. They no longer cross the platform's Redis in plain text. A fetch that fails rejects the deploy with reason `config_unavailable`.\n- Post-quantum key exchange to the platform: the agent uses the aws-lc-rs TLS provider and offers `X25519MLKEM768` first (X25519 fallback).\n- Deployment logs stay on the server: every deploy event is written to `<data dir>/logs/deploy/<deployment_id>.jsonl` (owner-only permissions) and sent back on request (`FetchDeployLogRequest` \u2192 `DeployLogChunk`). Capability `deploy_logs`. Retention keeps the newest 200 logs younger than 30 days, 500 MB together, 20 MB per log.\n- Remote builds: the `build` strategy builds a deployment's service images, pushes them to the registry the platform names and reports, without starting anything (for build servers and Cratbox builders). Pre/post-deploy hooks never run on a builder.\n- Images built elsewhere (`ServiceBuildConfig.prebuilt_image`) are pulled and retagged instead of built; clusters also get the retag pushed.\n- Capability `remote_build` (with `build`) is reported when Docker works. The platform only sends build jobs or prebuilt images to agents reporting it."
+    },
     {
       "version": "0.2.0",
       "tag": "server-v0.2.0",
